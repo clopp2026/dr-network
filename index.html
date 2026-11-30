@@ -223,6 +223,26 @@
             </div>
 
             <!-- 브라우저 User-Agent 전체 박스 -->
+            <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between text-xs text-slate-400">
+                        <span>사설 IP (내부망 / LAN)</span>
+                        <i class="fa-solid fa-house-signal text-emerald-400"></i>
+                    </div>
+                    <div id="detail-private-ip" class="font-mono text-lg font-semibold text-white break-all">확인 중...</div>
+                    <p id="detail-private-note" class="text-xs text-slate-500 leading-relaxed">공유기 안에서 내 기기에 부여된 주소</p>
+                </div>
+                <div class="space-y-2">
+                    <span class="text-xs text-slate-400">직접 확인하는 방법 (<span id="private-os-label">-</span>)</span>
+                    <div class="flex items-center justify-between gap-2 bg-slate-950 rounded-xl px-3 py-2.5 border border-slate-800/90">
+                        <code id="private-ip-cmd" class="font-mono text-xs sm:text-sm text-emerald-300 truncate">ipconfig</code>
+                        <button onclick="copyTextById('private-ip-cmd', '명령어가 복사되었습니다.')" class="p-2 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition shrink-0" title="복사">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
             <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-3">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">HTTP User-Agent 헤더 문자열</span>
@@ -622,44 +642,44 @@
             // 상세 Geo/ISP 메타데이터 조회 (ipapi.co -> 실패 시 ipwho.is fallback)
             let meta = null;
             try {
-                const metaRes = await fetch('https://ipapi.co/json/');
-                if (metaRes.ok) {
-                    const d = await metaRes.json();
-                    if (!d.error) {
+                const fallbackRes = await fetch('https://ipwho.is/');
+                if (fallbackRes.ok) {
+                    const d = await fallbackRes.json();
+                    if (d.success) {
                         meta = {
                             ip: d.ip,
-                            isp: d.org || '알 수 없음',
-                            asn: d.asn || 'N/A',
+                            isp: (d.connection && d.connection.isp) || '알 수 없음',
+                            asn: (d.connection && d.connection.asn) ? `AS${d.connection.asn}` : 'N/A',
                             city: d.city || '',
                             region: d.region || '',
-                            country: d.country_name || '',
-                            timezone: d.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone
+                            country: d.country || '',
+                            timezone: (d.timezone && d.timezone.id) || Intl.DateTimeFormat().resolvedOptions().timeZone
                         };
                     }
                 }
             } catch (e) {
-                console.warn('ipapi.co failed, trying ipwho.is');
+                console.warn('ipwho.is failed');
             }
 
             if (!meta) {
                 try {
-                    const fallbackRes = await fetch('https://ipwho.is/');
-                    if (fallbackRes.ok) {
-                        const d = await fallbackRes.json();
-                        if (d.success) {
+                    const metaRes = await fetch('https://ipapi.co/json/');
+                    if (metaRes.ok) {
+                        const d = await metaRes.json();
+                        if (!d.error) {
                             meta = {
                                 ip: d.ip,
-                                isp: (d.connection && d.connection.isp) || '알 수 없음',
-                                asn: (d.connection && d.connection.asn) ? `AS${d.connection.asn}` : 'N/A',
+                                isp: d.org || '알 수 없음',
+                                asn: d.asn || 'N/A',
                                 city: d.city || '',
                                 region: d.region || '',
-                                country: d.country || '',
-                                timezone: (d.timezone && d.timezone.id) || Intl.DateTimeFormat().resolvedOptions().timeZone
+                                country: d.country_name || '',
+                                timezone: d.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone
                             };
                         }
                     }
                 } catch (e) {
-                    console.warn('ipwho.is failed');
+                    console.warn('ipapi.co failed, trying ipwho.is');
                 }
             }
 
@@ -712,6 +732,7 @@
             else if (ua.includes('Firefox/')) browserName = 'Mozilla Firefox';
             else if (ua.includes('Safari/') && !ua.includes('Chrome')) browserName = 'Apple Safari';
 
+            currentOsName = osName;
             document.getElementById('detail-os').textContent = `${osName} (${browserName})`;
             document.getElementById('detail-lang').textContent = `언어 설정: ${navigator.language || 'ko-KR'}`;
             updateViewportInfo();
@@ -720,6 +741,58 @@
         function updateViewportInfo() {
             document.getElementById('detail-screen').textContent = `${window.screen.width} × ${window.screen.height} px`;
             document.getElementById('detail-viewport').textContent = `Viewport: ${window.innerWidth} × ${window.innerHeight} px (DPR ${window.devicePixelRatio || 1})`;
+        }
+
+        // 사설 IP 감지 (WebRTC, 대부분 최신 브라우저는 mDNS로 가려짐) + OS별 확인 명령어
+        let currentOsName = '';
+        function isPrivateIpv4(ip) {
+            const p = ip.split('.').map(Number);
+            return p[0] === 10 || (p[0] === 172 && p[1] >= 16 && p[1] <= 31) || (p[0] === 192 && p[1] === 168);
+        }
+        function detectPrivateIp() {
+            return new Promise(resolve => {
+                const found = new Set();
+                let done = false, pc;
+                const finish = () => {
+                    if (done) return; done = true;
+                    try { pc && pc.close(); } catch (e) {}
+                    resolve([...found]);
+                };
+                try {
+                    pc = new RTCPeerConnection({ iceServers: [] });
+                    pc.createDataChannel('');
+                    pc.onicecandidate = e => {
+                        if (!e.candidate) return finish();
+                        const m = e.candidate.candidate.match(/(\d{1,3}(?:\.\d{1,3}){3})/);
+                        if (m && isPrivateIpv4(m[1])) found.add(m[1]);
+                    };
+                    pc.createOffer().then(o => pc.setLocalDescription(o)).catch(finish);
+                    setTimeout(finish, 1500);
+                } catch (e) { finish(); }
+            });
+        }
+        async function populatePrivateIp() {
+            const cmds = {
+                'Windows': 'ipconfig | findstr IPv4',
+                'macOS': 'ipconfig getifaddr en0',
+                'Linux': 'hostname -I',
+                'Android': '설정 → Wi-Fi → 연결된 네트워크 → IP 주소',
+                'iOS / iPadOS': '설정 → Wi-Fi → 연결된 네트워크 → IP 주소'
+            };
+            document.getElementById('private-os-label').textContent = currentOsName || 'OS';
+            document.getElementById('private-ip-cmd').textContent = cmds[currentOsName] || 'ipconfig';
+            const ips = await detectPrivateIp();
+            const valEl = document.getElementById('detail-private-ip');
+            const noteEl = document.getElementById('detail-private-note');
+            if (ips.length) {
+                valEl.textContent = ips.join(', ');
+                noteEl.textContent = '브라우저에서 감지됨';
+            } else {
+                valEl.textContent = '브라우저 보안 정책으로 자동 확인 불가';
+                valEl.classList.replace('text-lg', 'text-sm');
+                valEl.classList.replace('text-white', 'text-amber-300');
+                noteEl.textContent = '최신 브라우저는 개인정보 보호를 위해 웹페이지에 사설 IP를 알려주지 않아요. 아래 명령어로 확인하세요. (ipconfig/ifconfig에 나오는 IP는 공인 IP와 달라요)';
+            }
         }
 
         async function refreshAllIpData() {
@@ -1005,6 +1078,7 @@
             calculateCIDR();
             parseTargetUrl();
             fetchPublicIpDetails();
+            populatePrivateIp();
             window.addEventListener('resize', updateViewportInfo);
         });
     </script>
