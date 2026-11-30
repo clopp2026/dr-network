@@ -254,7 +254,7 @@
                                 <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
                     <div class="md:col-span-5 space-y-1.5">
                         <label for="cidr-ip-input" class="block text-xs font-semibold text-slate-400">IPv4 address (or CIDR notation)</label>
-                        <input type="text" id="cidr-ip-input" value="192.168.10.25" placeholder="e.g. 192.168.1.0 or 10.0.0.0/16"
+                        <input type="text" id="cidr-ip-input" value="192.168.200.100" placeholder="e.g. 192.168.1.0 or 10.0.0.0/16"
                             class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none font-mono text-white text-sm">
                     </div>
                     <div class="md:col-span-4 space-y-1.5">
@@ -277,19 +277,19 @@
                                 <div id="cidr-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
                     <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
                         <span class="text-xs text-slate-400">CIDR notation</span>
-                        <div id="res-cidr-notation" class="font-mono text-lg font-bold text-emerald-400">192.168.10.0/24</div>
+                        <div id="res-cidr-notation" class="font-mono text-lg font-bold text-emerald-400">192.168.200.0/24</div>
                     </div>
                     <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
                         <span class="text-xs text-slate-400">Network address (Network ID)</span>
-                        <div id="res-network-addr" class="font-mono text-lg font-bold text-white">192.168.10.0</div>
+                        <div id="res-network-addr" class="font-mono text-lg font-bold text-white">192.168.200.0</div>
                     </div>
                     <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
                         <span class="text-xs text-slate-400">Broadcast address</span>
-                        <div id="res-broadcast-addr" class="font-mono text-lg font-bold text-white">192.168.10.255</div>
+                        <div id="res-broadcast-addr" class="font-mono text-lg font-bold text-white">192.168.200.1005</div>
                     </div>
                     <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1 sm:col-span-2">
                         <span class="text-xs text-slate-400">Usable host range</span>
-                        <div id="res-host-range" class="font-mono text-base sm:text-lg font-bold text-cyan-400">192.168.10.1 ~ 192.168.10.254</div>
+                        <div id="res-host-range" class="font-mono text-base sm:text-lg font-bold text-cyan-400">192.168.200.1 ~ 192.168.200.1004</div>
                     </div>
                     <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
                         <span class="text-xs text-slate-400">Usable hosts / total IPs</span>
@@ -314,7 +314,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
                         <div class="flex justify-between p-2.5 rounded-lg bg-slate-900">
                             <span class="text-slate-400">IP Binary:</span>
-                            <span id="res-bin-ip" class="text-emerald-300">11000000.10101000.00001010.00011001</span>
+                            <span id="res-bin-ip" class="text-emerald-300">11000000.10101000.11001000.01100100</span>
                         </div>
                         <div class="flex justify-between p-2.5 rounded-lg bg-slate-900">
                             <span class="text-slate-400">Mask Binary:</span>
@@ -830,7 +830,7 @@
 
             const ipInt = ipToInt(ipPart);
             if (ipInt === null) {
-                errorEl.textContent = 'Invalid IPv4 address format. (e.g. 192.168.10.25)';
+                errorEl.textContent = 'Invalid IPv4 address format. (e.g. 192.168.200.100)';
                 errorEl.classList.remove('hidden');
                 return;
             }
