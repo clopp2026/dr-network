@@ -74,13 +74,8 @@
 
         <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
 
-                <div class="w-full rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 p-3 flex items-center justify-between text-xs text-slate-500">
-            <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-[10px]">AD SLOT</span>
-                <span>Display ad area for developers & infra engineers (responsive 728x90 / mobile 320x50)</span>
-            </div>
-            <span class="hidden sm:inline font-mono text-[11px] text-slate-600">Google AdSense Ready</span>
-        </div>
+        <!-- 광고 슬롯 (상단): 애드센스 코드 삽입 위치 -->
+        <div id="ad-top" class="ad-slot w-full"></div>
 
                 <section class="relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-b from-slate-900 to-slate-900/70 p-6 sm:p-8 shadow-2xl">
             <div class="absolute -top-24 -right-24 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -391,13 +386,8 @@
             </div>
         </section>
 
-                <div class="w-full rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 p-3 flex items-center justify-between text-xs text-slate-500">
-            <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-[10px]">IN-CONTENT AD</span>
-                <span>In-feed native ad slot above the infra guide</span>
-            </div>
-            <span class="hidden sm:inline font-mono text-[11px] text-slate-600">Responsive Unit</span>
-        </div>
+        <!-- 광고 슬롯 (중간): 애드센스 코드 삽입 위치 -->
+        <div id="ad-mid" class="ad-slot w-full"></div>
 
                 <section aria-labelledby="guide-heading" class="pt-4 space-y-6">
             <div class="border-b border-slate-800 pb-4">

@@ -77,14 +77,8 @@
     <!-- 메인 컨테이너 -->
     <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
 
-        <!-- 상단 애드센스 / 스폰서 배너 슬롯 (수익화 레이아웃 예시) -->
-        <div class="w-full rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 p-3 flex items-center justify-between text-xs text-slate-500">
-            <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-[10px]">AD SLOT</span>
-                <span>개발자 및 인프라 엔지니어 타겟 디스플레이 광고 영역 (반응형 728x90 / 모바일 320x50)</span>
-            </div>
-            <span class="hidden sm:inline font-mono text-[11px] text-slate-600">Google AdSense Ready</span>
-        </div>
+        <!-- 광고 슬롯 (상단): 애드센스 코드 삽입 위치 -->
+        <div id="ad-top" class="ad-slot w-full"></div>
 
         <!-- 히어로 섹션: 내 공인 IP 확인 -->
         <section class="relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-b from-slate-900 to-slate-900/70 p-6 sm:p-8 shadow-2xl">
@@ -420,14 +414,8 @@
             </div>
         </section>
 
-        <!-- 중간 광고 슬롯 -->
-        <div class="w-full rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 p-3 flex items-center justify-between text-xs text-slate-500">
-            <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-[10px]">IN-CONTENT AD</span>
-                <span>인프라 가이드 상단 인피드 네이티브 광고 슬롯</span>
-            </div>
-            <span class="hidden sm:inline font-mono text-[11px] text-slate-600">Responsive Unit</span>
-        </div>
+        <!-- 광고 슬롯 (중간): 애드센스 코드 삽입 위치 -->
+        <div id="ad-mid" class="ad-slot w-full"></div>
 
         <!-- SEO 및 애드센스 승인 대비 실무 기술 가이드 섹션 -->
         <section aria-labelledby="guide-heading" class="pt-4 space-y-6">
