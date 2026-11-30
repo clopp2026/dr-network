@@ -40,6 +40,14 @@
             }
         }
     </script>
+    <style>
+        @media (max-width: 639px) {
+            #dns-table thead { display: none; }
+            #dns-table tr { display: block; padding: 0.75rem 1rem; }
+            #dns-table td { display: block; padding: 0.15rem 0 !important; }
+            #dns-table td[data-label]::before { content: attr(data-label); display: inline-block; min-width: 3.5rem; color: #64748b; font-size: 11px; font-family: Inter, sans-serif; }
+        }
+    </style>
 </head>
 <body class="bg-slate-950 text-slate-200 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
 
@@ -60,7 +68,7 @@
                     <span class="px-2.5 py-1 rounded-full bg-emerald-500 text-slate-950 font-semibold">KO</span>
                     <a href="en/" hreflang="en" lang="en" class="px-2.5 py-1 rounded-full text-slate-400 hover:text-white transition">EN</a>
                 </div>
-                <span id="connection-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-slate-300 font-mono">
+                <span id="connection-badge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-slate-300 font-mono">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                     <span>ONLINE</span>
                 </span>
@@ -117,7 +125,7 @@
                 </div>
 
                 <!-- 개발자용 CLI 명령어 스니펫 박스 -->
-                <div class="w-full lg:w-96 rounded-2xl bg-slate-950/90 border border-slate-800 p-4 space-y-2.5">
+                <div class="hidden sm:block w-full lg:w-96 rounded-2xl bg-slate-950/90 border border-slate-800 p-4 space-y-2.5">
                     <div class="flex items-center justify-between text-xs text-slate-400">
                         <span class="font-semibold flex items-center gap-1.5">
                             <i class="fa-solid fa-terminal text-emerald-400"></i>
@@ -139,20 +147,20 @@
         </section>
 
         <!-- 유틸리티 탭 내비게이션 -->
-        <nav aria-label="네트워크 유틸리티 탭" class="flex overflow-x-auto gap-2 p-1.5 rounded-2xl bg-slate-900 border border-slate-800">
-            <button onclick="switchTab('tab-ip-detail')" id="btn-tab-ip-detail" class="tab-btn flex-1 min-w-[140px] flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold transition bg-emerald-500 text-slate-950 shadow">
+        <nav aria-label="네트워크 유틸리티 탭" class="grid grid-cols-2 sm:flex gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-slate-900 border border-slate-800">
+            <button onclick="switchTab('tab-ip-detail')" id="btn-tab-ip-detail" class="tab-btn flex-1 sm:min-w-[140px] flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm text-center leading-tight font-semibold transition bg-emerald-500 text-slate-950 shadow">
                 <i class="fa-solid fa-server"></i>
                 <span>내 IP 상세 진단</span>
             </button>
-            <button onclick="switchTab('tab-cidr')" id="btn-tab-cidr" class="tab-btn flex-1 min-w-[140px] flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold transition text-slate-400 hover:text-white hover:bg-slate-800/60">
+            <button onclick="switchTab('tab-cidr')" id="btn-tab-cidr" class="tab-btn flex-1 sm:min-w-[140px] flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm text-center leading-tight font-semibold transition text-slate-400 hover:text-white hover:bg-slate-800/60">
                 <i class="fa-solid fa-calculator"></i>
                 <span>서브넷 / CIDR 계산기</span>
             </button>
-            <button onclick="switchTab('tab-dns')" id="btn-tab-dns" class="tab-btn flex-1 min-w-[140px] flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold transition text-slate-400 hover:text-white hover:bg-slate-800/60">
+            <button onclick="switchTab('tab-dns')" id="btn-tab-dns" class="tab-btn flex-1 sm:min-w-[140px] flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm text-center leading-tight font-semibold transition text-slate-400 hover:text-white hover:bg-slate-800/60">
                 <i class="fa-solid fa-magnifying-glass-location"></i>
                 <span>실시간 DNS 조회기</span>
             </button>
-            <button onclick="switchTab('tab-url')" id="btn-tab-url" class="tab-btn flex-1 min-w-[140px] flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold transition text-slate-400 hover:text-white hover:bg-slate-800/60">
+            <button onclick="switchTab('tab-url')" id="btn-tab-url" class="tab-btn flex-1 sm:min-w-[140px] flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm text-center leading-tight font-semibold transition text-slate-400 hover:text-white hover:bg-slate-800/60">
                 <i class="fa-solid fa-shield-halved"></i>
                 <span>URL & 보안 파서</span>
             </button>
@@ -160,9 +168,9 @@
 
         <!-- 탭 1: 내 IP & 네트워크 환경 상세 진단 -->
         <section id="tab-ip-detail" class="tab-panel space-y-6">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
                 <!-- 카드 1: IPv4 주소 -->
-                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-2">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5 space-y-2">
                     <div class="flex items-center justify-between text-xs text-slate-400">
                         <span>공인 IPv4 주소</span>
                         <i class="fa-solid fa-ethernet text-emerald-400"></i>
@@ -172,7 +180,7 @@
                 </div>
 
                 <!-- 카드 2: IPv6 주소 -->
-                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-2">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5 space-y-2">
                     <div class="flex items-center justify-between text-xs text-slate-400">
                         <span>공인 IPv6 주소</span>
                         <i class="fa-solid fa-diagram-project text-cyan-400"></i>
@@ -182,7 +190,7 @@
                 </div>
 
                 <!-- 카드 3: ISP / 통신사 -->
-                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-2">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5 space-y-2">
                     <div class="flex items-center justify-between text-xs text-slate-400">
                         <span>ISP (인터넷 서비스 제공자)</span>
                         <i class="fa-solid fa-tower-broadcast text-emerald-400"></i>
@@ -192,7 +200,7 @@
                 </div>
 
                 <!-- 카드 4: 지리적 위치 & 시간대 -->
-                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-2">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5 space-y-2">
                     <div class="flex items-center justify-between text-xs text-slate-400">
                         <span>추정 위치 및 타임존</span>
                         <i class="fa-solid fa-location-dot text-cyan-400"></i>
@@ -202,7 +210,7 @@
                 </div>
 
                 <!-- 카드 5: 운영체제 및 브라우저 -->
-                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-2">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5 space-y-2">
                     <div class="flex items-center justify-between text-xs text-slate-400">
                         <span>클라이언트 OS / 플랫폼</span>
                         <i class="fa-solid fa-laptop-code text-emerald-400"></i>
@@ -212,7 +220,7 @@
                 </div>
 
                 <!-- 카드 6: 화면 해상도 및 뷰포트 -->
-                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-2">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5 space-y-2">
                     <div class="flex items-center justify-between text-xs text-slate-400">
                         <span>디스플레이 / 뷰포트 해상도</span>
                         <i class="fa-solid fa-display text-cyan-400"></i>
@@ -259,7 +267,7 @@
 
         <!-- 탭 2: 서브넷 마스크 / CIDR 계산기 -->
         <section id="tab-cidr" class="tab-panel hidden space-y-6">
-            <div class="rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-8 space-y-6">
+            <div class="rounded-3xl bg-slate-900 border border-slate-800 p-4 sm:p-8 space-y-5 sm:space-y-6">
                 <div class="space-y-1">
                     <h2 class="text-xl font-bold text-white flex items-center gap-2">
                         <i class="fa-solid fa-calculator text-emerald-400"></i>
@@ -334,11 +342,11 @@
                 <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
                     <span class="text-xs font-semibold text-slate-400">2진수(Binary) 비트 매핑</span>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
-                        <div class="flex justify-between p-2.5 rounded-lg bg-slate-900">
+                        <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 p-2.5 rounded-lg bg-slate-900 break-all">
                             <span class="text-slate-400">IP Binary:</span>
                             <span id="res-bin-ip" class="text-emerald-300">11000000.10101000.11001000.00000000</span>
                         </div>
-                        <div class="flex justify-between p-2.5 rounded-lg bg-slate-900">
+                        <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 p-2.5 rounded-lg bg-slate-900 break-all">
                             <span class="text-slate-400">Mask Binary:</span>
                             <span id="res-bin-mask" class="text-cyan-300">11111111.11111111.11111111.00000000</span>
                         </div>
@@ -349,7 +357,7 @@
 
         <!-- 탭 3: 실시간 DNS 조회기 (Cloudflare DoH) -->
         <section id="tab-dns" class="tab-panel hidden space-y-6">
-            <div class="rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-8 space-y-6">
+            <div class="rounded-3xl bg-slate-900 border border-slate-800 p-4 sm:p-8 space-y-5 sm:space-y-6">
                 <div class="space-y-1">
                     <h2 class="text-xl font-bold text-white flex items-center gap-2">
                         <i class="fa-solid fa-magnifying-glass-location text-cyan-400"></i>
@@ -392,7 +400,7 @@
 
                 <!-- DNS 결과 테이블 -->
                 <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950">
-                    <table class="w-full text-left border-collapse">
+                    <table id="dns-table" class="w-full text-left border-collapse">
                         <thead>
                             <tr class="border-b border-slate-800 text-xs uppercase text-slate-400 bg-slate-900/60">
                                 <th class="py-3.5 px-4 font-semibold">호스트 (Name)</th>
@@ -415,7 +423,7 @@
 
         <!-- 탭 4: URL 구조 분해 & 웹 보안 체크리스트 -->
         <section id="tab-url" class="tab-panel hidden space-y-6">
-            <div class="rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-8 space-y-6">
+            <div class="rounded-3xl bg-slate-900 border border-slate-800 p-4 sm:p-8 space-y-5 sm:space-y-6">
                 <div class="space-y-1">
                     <h2 class="text-xl font-bold text-white flex items-center gap-2">
                         <i class="fa-solid fa-shield-halved text-emerald-400"></i>
@@ -984,10 +992,10 @@
 
                 tbody.innerHTML = data.Answer.map(ans => `
                     <tr class="hover:bg-slate-900/70 transition">
-                        <td class="py-3.5 px-4 text-slate-300">${escapeHtml(ans.name)}</td>
-                        <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-xs">${recordType}</span></td>
-                        <td class="py-3.5 px-4 text-slate-400">${ans.TTL}s</td>
-                        <td class="py-3.5 px-4 text-emerald-300 break-all">${escapeHtml(ans.data)}</td>
+                        <td data-label="호스트" class="py-3.5 px-4 text-slate-300 break-all">${escapeHtml(ans.name)}</td>
+                        <td data-label="타입" class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-xs">${recordType}</span></td>
+                        <td data-label="TTL" class="py-3.5 px-4 text-slate-400">${ans.TTL}s</td>
+                        <td data-label="값" class="py-3.5 px-4 text-emerald-300 break-all">${escapeHtml(ans.data)}</td>
                     </tr>
                 `).join('');
             } catch (error) {
