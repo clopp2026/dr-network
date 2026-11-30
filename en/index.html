@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Network — What Is My IP · Network Check-up · Subnet Calculator · DNS Lookup</title>
+    <meta name="description" content="Check your public IPv4/IPv6 address, ISP, ASN and location instantly. Free subnet CIDR calculator, live DNS record lookup and URL parser in one place.">
+    <link rel="canonical" href="https://ip.zappying.com/en/">
+    <link rel="alternate" hreflang="ko" href="https://ip.zappying.com/">
+    <link rel="alternate" hreflang="en" href="https://ip.zappying.com/en/">
+    <link rel="alternate" hreflang="x-default" href="https://ip.zappying.com/en/">
+    <meta property="og:title" content="Dr. Network — What Is My IP · Network Check-up">
+    <meta property="og:description" content="Your public IP, ISP, subnet CIDR calculator, DNS lookup and URL parser in one place.">
+    <meta property="og:type" content="website">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+
+        <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center text-slate-950 font-bold shadow-lg shadow-emerald-500/20">
+                    <i class="fa-solid fa-stethoscope text-base"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-lg tracking-tight text-white">Dr.<span class="text-emerald-400"> Network</span></span>
+                    <span class="hidden sm:inline-block ml-2 text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Network Clinic</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 text-xs sm:text-sm">
+                <div class="flex items-center rounded-full bg-slate-900 border border-slate-800 p-0.5 font-mono text-xs">
+                    <a href="../" hreflang="ko" lang="ko" class="px-2.5 py-1 rounded-full text-slate-400 hover:text-white transition">KO</a>
+                    <span class="px-2.5 py-1 rounded-full bg-emerald-500 text-slate-950 font-semibold">EN</span>
+                </div>
+                <span id="connection-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-slate-300 font-mono">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>ONLINE</span>
+                </span>
+                <button onclick="refreshAllIpData()" title="Refresh IP info" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition">
+                    <i id="refresh-icon" class="fa-solid fa-rotate-right"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+        <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+        <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+
+                <div class="w-full rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 p-3 flex items-center justify-between text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-[10px]">AD SLOT</span>
+                <span>Display ad area for developers & infra engineers (responsive 728x90 / mobile 320x50)</span>
+            </div>
+            <span class="hidden sm:inline font-mono text-[11px] text-slate-600">Google AdSense Ready</span>
+        </div>
+
+                <section class="relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-b from-slate-900 to-slate-900/70 p-6 sm:p-8 shadow-2xl">
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div class="space-y-3">
+                    <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>Diagnosis · Your current public IP address (IPv4 / IPv6)</span>
+                    </div>
+
+                                        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                        <h1 id="main-ip-display" class="font-mono text-3xl sm:text-5xl font-bold tracking-tight text-white break-all">
+                            Looking up...
+                        </h1>
+                        <button id="copy-main-ip-btn" onclick="copyTextById('main-ip-display', 'Public IP address copied.')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-semibold text-sm transition shadow-lg shadow-emerald-500/20">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copy IP</span>
+                        </button>
+                    </div>
+
+                                        <div class="flex flex-wrap items-center gap-2 pt-1 text-xs sm:text-sm text-slate-400">
+                        <span id="ip-version-badge" class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700/70 font-mono text-cyan-400">IPv4 detected</span>
+                        <span id="hero-isp-summary" class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700/70">Checking ISP...</span>
+                        <span id="hero-loc-summary" class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700/70">Locating...</span>
+                    </div>
+                </div>
+
+                                <div class="w-full lg:w-96 rounded-2xl bg-slate-950/90 border border-slate-800 p-4 space-y-2.5">
+                    <div class="flex items-center justify-between text-xs text-slate-400">
+                        <span class="font-semibold flex items-center gap-1.5">
+                            <i class="fa-solid fa-terminal text-emerald-400"></i>
+                            Quick CLI lookup
+                        </span>
+                        <span class="font-mono text-[11px] text-slate-500">bash / zsh</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 bg-slate-900 rounded-xl px-3 py-2.5 border border-slate-800/90">
+                        <code id="cli-command" class="font-mono text-xs sm:text-sm text-emerald-300 truncate">curl -s https://api.ipify.org</code>
+                        <button onclick="copyTextById('cli-command', 'CLI command copied.')" class="p-2 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition shrink-0" title="Copy command">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        Use this over SSH to print a server's public IP as plain text.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+                <nav aria-label="Network utility tabs" class="flex overflow-x-auto gap-2 p-1.5 rounded-2xl bg-slate-900 border border-slate-800">
+            <button onclick="switchTab('tab-ip-detail')" id="btn-tab-ip-detail" class="tab-btn flex-1 min-w-[140px] flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold transition bg-emerald-500 text-slate-950 shadow">
+                <i class="fa-solid fa-server"></i>
+                <span>My IP Details</span>
+            </button>
+            <button onclick="switchTab('tab-cidr')" id="btn-tab-cidr" class="tab-btn flex-1 min-w-[140px] flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold transition text-slate-400 hover:text-white hover:bg-slate-800/60">
+                <i class="fa-solid fa-calculator"></i>
+                <span>Subnet / CIDR Calculator</span>
+            </button>
+            <button onclick="switchTab('tab-dns')" id="btn-tab-dns" class="tab-btn flex-1 min-w-[140px] flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold transition text-slate-400 hover:text-white hover:bg-slate-800/60">
+                <i class="fa-solid fa-magnifying-glass-location"></i>
+                <span>Live DNS Lookup</span>
+            </button>
+            <button onclick="switchTab('tab-url')" id="btn-tab-url" class="tab-btn flex-1 min-w-[140px] flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold transition text-slate-400 hover:text-white hover:bg-slate-800/60">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>URL & Security Parser</span>
+            </button>
+        </nav>
+
+                <section id="tab-ip-detail" class="tab-panel space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-2">
+                    <div class="flex items-center justify-between text-xs text-slate-400">
+                        <span>Public IPv4 address</span>
+                        <i class="fa-solid fa-ethernet text-emerald-400"></i>
+                    </div>
+                    <div id="detail-ipv4" class="font-mono text-lg font-semibold text-white break-all">Checking...</div>
+                    <p class="text-xs text-slate-500">Standard 32-bit IP seen by the internet</p>
+                </div>
+
+                                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-2">
+                    <div class="flex items-center justify-between text-xs text-slate-400">
+                        <span>Public IPv6 address</span>
+                        <i class="fa-solid fa-diagram-project text-cyan-400"></i>
+                    </div>
+                    <div id="detail-ipv6" class="font-mono text-sm sm:text-base font-semibold text-white break-all">Checking...</div>
+                    <p class="text-xs text-slate-500">Next-gen 128-bit IP protocol support</p>
+                </div>
+
+                                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-2">
+                    <div class="flex items-center justify-between text-xs text-slate-400">
+                        <span>ISP (Internet Service Provider)</span>
+                        <i class="fa-solid fa-tower-broadcast text-emerald-400"></i>
+                    </div>
+                    <div id="detail-isp" class="text-lg font-semibold text-white truncate">Checking...</div>
+                    <p id="detail-asn" class="font-mono text-xs text-cyan-400">ASN: Looking up...</p>
+                </div>
+
+                                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-2">
+                    <div class="flex items-center justify-between text-xs text-slate-400">
+                        <span>Estimated location & time zone</span>
+                        <i class="fa-solid fa-location-dot text-cyan-400"></i>
+                    </div>
+                    <div id="detail-location" class="text-lg font-semibold text-white">Checking...</div>
+                    <p id="detail-timezone" class="font-mono text-xs text-slate-400">Timezone: -</p>
+                </div>
+
+                                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-2">
+                    <div class="flex items-center justify-between text-xs text-slate-400">
+                        <span>Client OS / platform</span>
+                        <i class="fa-solid fa-laptop-code text-emerald-400"></i>
+                    </div>
+                    <div id="detail-os" class="text-lg font-semibold text-white">-</div>
+                    <p id="detail-lang" class="font-mono text-xs text-slate-400">Language: -</p>
+                </div>
+
+                                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-2">
+                    <div class="flex items-center justify-between text-xs text-slate-400">
+                        <span>Display / viewport resolution</span>
+                        <i class="fa-solid fa-display text-cyan-400"></i>
+                    </div>
+                    <div id="detail-screen" class="font-mono text-lg font-semibold text-white">-</div>
+                    <p id="detail-viewport" class="font-mono text-xs text-slate-400">Viewport: -</p>
+                </div>
+            </div>
+
+                        <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">HTTP User-Agent header string</span>
+                    <button onclick="copyTextById('detail-ua', 'User-Agent string copied.')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Copy</span>
+                    </button>
+                </div>
+                <div id="detail-ua" class="font-mono text-xs sm:text-sm text-slate-300 bg-slate-950 p-3.5 rounded-xl border border-slate-800/80 break-all leading-relaxed">
+                    -
+                </div>
+            </div>
+        </section>
+
+                <section id="tab-cidr" class="tab-panel hidden space-y-6">
+            <div class="rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-8 space-y-6">
+                <div class="space-y-1">
+                    <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-calculator text-emerald-400"></i>
+                        IPv4 Subnet Mask & CIDR Calculator
+                    </h2>
+                    <p class="text-sm text-slate-400">Enter an IP address and prefix (CIDR) to instantly get the network, broadcast address and usable host range.</p>
+                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                    <div class="md:col-span-5 space-y-1.5">
+                        <label for="cidr-ip-input" class="block text-xs font-semibold text-slate-400">IPv4 address (or CIDR notation)</label>
+                        <input type="text" id="cidr-ip-input" value="192.168.10.25" placeholder="e.g. 192.168.1.0 or 10.0.0.0/16"
+                            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none font-mono text-white text-sm">
+                    </div>
+                    <div class="md:col-span-4 space-y-1.5">
+                        <label for="cidr-prefix-select" class="block text-xs font-semibold text-slate-400">Subnet mask / prefix</label>
+                        <select id="cidr-prefix-select" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none font-mono text-white text-sm">
+                                                    </select>
+                    </div>
+                    <div class="md:col-span-3 flex gap-2">
+                        <button onclick="calculateCIDR()" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-emerald-500/20">
+                            Calculate
+                        </button>
+                        <button onclick="fillMyIpToCidr()" title="Use my IP" class="py-3 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm transition shrink-0">
+                            My IP
+                        </button>
+                    </div>
+                </div>
+
+                                <div id="cidr-error" class="hidden p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-medium"></div>
+
+                                <div id="cidr-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+                    <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
+                        <span class="text-xs text-slate-400">CIDR notation</span>
+                        <div id="res-cidr-notation" class="font-mono text-lg font-bold text-emerald-400">192.168.10.0/24</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
+                        <span class="text-xs text-slate-400">Network address (Network ID)</span>
+                        <div id="res-network-addr" class="font-mono text-lg font-bold text-white">192.168.10.0</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
+                        <span class="text-xs text-slate-400">Broadcast address</span>
+                        <div id="res-broadcast-addr" class="font-mono text-lg font-bold text-white">192.168.10.255</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1 sm:col-span-2">
+                        <span class="text-xs text-slate-400">Usable host range</span>
+                        <div id="res-host-range" class="font-mono text-base sm:text-lg font-bold text-cyan-400">192.168.10.1 ~ 192.168.10.254</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
+                        <span class="text-xs text-slate-400">Usable hosts / total IPs</span>
+                        <div id="res-host-count" class="font-mono text-lg font-bold text-white">254 <span class="text-xs text-slate-500 font-normal">(of 256)</span></div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
+                        <span class="text-xs text-slate-400">Subnet mask</span>
+                        <div id="res-subnet-mask" class="font-mono text-base font-semibold text-slate-200">255.255.255.0</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
+                        <span class="text-xs text-slate-400">Wildcard mask</span>
+                        <div id="res-wildcard-mask" class="font-mono text-base font-semibold text-slate-200">0.0.0.255</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
+                        <span class="text-xs text-slate-400">IP class / range type</span>
+                        <div id="res-ip-type" class="font-mono text-base font-semibold text-amber-400">Class C (Private IP)</div>
+                    </div>
+                </div>
+
+                                <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
+                    <span class="text-xs font-semibold text-slate-400">Binary bit mapping</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
+                        <div class="flex justify-between p-2.5 rounded-lg bg-slate-900">
+                            <span class="text-slate-400">IP Binary:</span>
+                            <span id="res-bin-ip" class="text-emerald-300">11000000.10101000.00001010.00011001</span>
+                        </div>
+                        <div class="flex justify-between p-2.5 rounded-lg bg-slate-900">
+                            <span class="text-slate-400">Mask Binary:</span>
+                            <span id="res-bin-mask" class="text-cyan-300">11111111.11111111.11111111.00000000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+                <section id="tab-dns" class="tab-panel hidden space-y-6">
+            <div class="rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-8 space-y-6">
+                <div class="space-y-1">
+                    <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass-location text-cyan-400"></i>
+                        Live Global DNS Record Lookup
+                    </h2>
+                    <p class="text-sm text-slate-400">Query A, AAAA, MX, TXT, CNAME and NS records with TTL instantly via Cloudflare's DNS-over-HTTPS (1.1.1.1) resolver.</p>
+                </div>
+
+                                <form onsubmit="event.preventDefault(); queryDNS();" class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                    <div class="md:col-span-6">
+                        <input type="text" id="dns-domain-input" value="google.com" placeholder="Enter a domain (e.g. example.com, github.com)"
+                            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-500 focus:outline-none font-mono text-white text-sm">
+                    </div>
+                    <div class="md:col-span-3">
+                        <select id="dns-type-select" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-500 focus:outline-none font-mono text-white text-sm">
+                            <option value="A">A (IPv4 address)</option>
+                            <option value="AAAA">AAAA (IPv6 address)</option>
+                            <option value="MX">MX (mail server)</option>
+                            <option value="TXT">TXT (SPF / verification)</option>
+                            <option value="CNAME">CNAME (alias)</option>
+                            <option value="NS">NS (name server)</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-3">
+                        <button type="submit" id="dns-submit-btn" class="w-full py-3 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-cyan-500/20">
+                            Run DNS Lookup
+                        </button>
+                    </div>
+                </form>
+
+                                <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <span class="text-slate-500">Quick test:</span>
+                    <button type="button" onclick="quickDnsTest('wikipedia.org', 'A')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono transition">wikipedia.org (A)</button>
+                    <button type="button" onclick="quickDnsTest('gmail.com', 'MX')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono transition">gmail.com (MX)</button>
+                    <button type="button" onclick="quickDnsTest('github.com', 'TXT')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono transition">github.com (TXT)</button>
+                    <button type="button" onclick="quickDnsTest('cloudflare.com', 'NS')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono transition">cloudflare.com (NS)</button>
+                </div>
+
+                                <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-xs uppercase text-slate-400 bg-slate-900/60">
+                                <th class="py-3.5 px-4 font-semibold">Host (Name)</th>
+                                <th class="py-3.5 px-4 font-semibold">Type</th>
+                                <th class="py-3.5 px-4 font-semibold">TTL (sec)</th>
+                                <th class="py-3.5 px-4 font-semibold">Record value (Data)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dns-results-body" class="divide-y divide-slate-800/80 font-mono text-xs sm:text-sm">
+                            <tr>
+                                <td colspan="4" class="py-8 text-center text-slate-500 font-sans">
+                                    Enter a domain above and press [Run DNS Lookup].
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+                <section id="tab-url" class="tab-panel hidden space-y-6">
+            <div class="rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-8 space-y-6">
+                <div class="space-y-1">
+                    <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+                        URL Structure Parser & Security Check
+                    </h2>
+                    <p class="text-sm text-slate-400">Break down query parameters of API endpoints or UTM marketing links and check basic transport security.</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="url-parser-input" value="https://api.example.com:8443/v2/users/profile?role=admin&region=ap-northeast-2&debug=true#security"
+                        placeholder="Enter a full URL to analyze (https://...)"
+                        class="flex-1 px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none font-mono text-white text-sm">
+                    <button onclick="parseTargetUrl()" class="py-3 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition shrink-0">
+                        Parse URL
+                    </button>
+                </div>
+
+                <div id="url-parser-output" class="space-y-4">
+                                    </div>
+            </div>
+        </section>
+
+                <div class="w-full rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 p-3 flex items-center justify-between text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-[10px]">IN-CONTENT AD</span>
+                <span>In-feed native ad slot above the infra guide</span>
+            </div>
+            <span class="hidden sm:inline font-mono text-[11px] text-slate-600">Responsive Unit</span>
+        </div>
+
+                <section aria-labelledby="guide-heading" class="pt-4 space-y-6">
+            <div class="border-b border-slate-800 pb-4">
+                <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">Network Engineering Guide</span>
+                <h2 id="guide-heading" class="text-2xl font-bold text-white mt-1">A Practical Guide to IPs, Subnets & DNS</h2>
+                <p class="text-sm text-slate-400 mt-1">The networking basics people often mix up when setting up servers, firewall inbound rules and domains.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <article class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                        <i class="fa-solid fa-house-laptop"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Public IP vs. Private IP</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        A <strong class="text-slate-200">public IP</strong> is assigned by your ISP (Comcast, AT&amp;T, Verizon, etc.) and is unique across the internet. This is the address you add to AWS security groups or corporate firewall allowlists.
+                    </p>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        A <strong class="text-slate-200">private IP</strong> is only used inside your router's local network (LAN). The ranges <code class="font-mono text-xs text-cyan-300">10.0.0.0/8</code>, <code class="font-mono text-xs text-cyan-300">172.16.0.0/12</code>, <code class="font-mono text-xs text-cyan-300">192.168.0.0/16</code> are reserved for this purpose.
+                    </p>
+                </article>
+
+                                <article class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+                        <i class="fa-solid fa-diagram-next"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Understanding CIDR Notation (/24, /32)</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        CIDR (Classless Inter-Domain Routing) appends a slash and number (<code class="font-mono text-xs text-emerald-300">/n</code>) to an IP to indicate how many bits belong to the network.
+                    </p>
+                    <ul class="text-sm text-slate-400 space-y-1.5 list-disc list-inside">
+                        <li><code class="font-mono text-xs text-white">/32</code> : exactly one IP (used to allow a single IP in a firewall)</li>
+                        <li><code class="font-mono text-xs text-white">/24</code> : 256 addresses (254 usable hosts)</li>
+                        <li><code class="font-mono text-xs text-white">/16</code> : 65,536 addresses (a common default VPC range)</li>
+                    </ul>
+                </article>
+
+                                <article class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                        <i class="fa-solid fa-book-atlas"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Common DNS Record Types</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        The core records you'll touch when connecting a domain or setting up email authentication (SPF, DKIM).
+                    </p>
+                    <ul class="text-sm text-slate-400 space-y-1.5 list-disc list-inside">
+                        <li><strong class="text-slate-200">A / AAAA</strong> : points a domain directly to an IPv4 or IPv6 server</li>
+                        <li><strong class="text-slate-200">CNAME</strong> : aliases a domain to another domain (CDN setups)</li>
+                        <li><strong class="text-slate-200">MX</strong> : specifies the mail servers that receive email for the domain</li>
+                        <li><strong class="text-slate-200">TXT</strong> : domain ownership verification and anti-spam (SPF/DMARC)</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+    </main>
+
+        <footer class="border-t border-slate-800/80 bg-slate-950 py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="font-semibold text-slate-300">Dr. Network</span>
+                <span>•</span>
+                <span>All calculations and parsing run safely in your browser.</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#tab-ip-detail" onclick="switchTab('tab-ip-detail')" class="hover:text-slate-300 transition">My IP</a>
+                <a href="#tab-cidr" onclick="switchTab('tab-cidr')" class="hover:text-slate-300 transition">CIDR Calculator</a>
+                <a href="#tab-dns" onclick="switchTab('tab-dns')" class="hover:text-slate-300 transition">DNS Lookup</a>
+            </div>
+        </div>
+    </footer>
+
+        <script>
+        function escapeHtml(v) {
+            return String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+        }
+        let currentDetectedIpv4 = '';
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'error'
+                ? 'bg-rose-950/95 border-rose-500/40 text-rose-200'
+                : 'bg-slate-900/95 border-emerald-500/40 text-emerald-200';
+            const iconClass = type === 'error'
+                ? 'fa-circle-exclamation text-rose-400'
+                : 'fa-circle-check text-emerald-400';
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-xl backdrop-blur-md text-xs sm:text-sm font-medium transition-all duration-300 translate-y-2 opacity-0 ${bgClass}`;
+            toast.innerHTML = `<i class="fa-solid ${iconClass}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+        function copyTextById(elementId, successMessage) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            const text = el.innerText.trim();
+            if (!text || text === 'Looking up...' || text === 'Checking...') return;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast(successMessage || 'Copied to clipboard.');
+            } catch (err) {
+                showToast('Copy failed. Please select and copy manually.', 'error');
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-500', 'text-slate-950', 'shadow');
+                btn.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-slate-800/60');
+            });
+
+            const activePanel = document.getElementById(tabId);
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (activePanel) activePanel.classList.remove('hidden');
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-slate-800/60');
+                activeBtn.classList.add('bg-emerald-500', 'text-slate-950', 'shadow');
+            }
+        }
+        async function fetchPublicIpDetails() {
+            const mainIpEl = document.getElementById('main-ip-display');
+            const ipv4El = document.getElementById('detail-ipv4');
+            const ipv6El = document.getElementById('detail-ipv6');
+            const ispEl = document.getElementById('detail-isp');
+            const asnEl = document.getElementById('detail-asn');
+            const locEl = document.getElementById('detail-location');
+            const tzEl = document.getElementById('detail-timezone');
+            const heroIspEl = document.getElementById('hero-isp-summary');
+            const heroLocEl = document.getElementById('hero-loc-summary');
+            const versionBadge = document.getElementById('ip-version-badge');
+            let ipv4 = '';
+            try {
+                const res4 = await fetch('https://api.ipify.org?format=json');
+                if (res4.ok) {
+                    const data4 = await res4.json();
+                    ipv4 = data4.ip;
+                }
+            } catch (e) {
+                console.warn('ipify v4 fallback triggered');
+            }
+            let ipv6 = 'Not available (IPv4-only network)';
+            try {
+                const res6 = await fetch('https://api64.ipify.org?format=json');
+                if (res6.ok) {
+                    const data6 = await res6.json();
+                    if (data6.ip && data6.ip.includes(':')) {
+                        ipv6 = data6.ip;
+                    }
+                }
+            } catch (e) {
+                console.warn('ipify v6 check skipped');
+            }
+            let meta = null;
+            try {
+                const metaRes = await fetch('https://ipapi.co/json/');
+                if (metaRes.ok) {
+                    const d = await metaRes.json();
+                    if (!d.error) {
+                        meta = {
+                            ip: d.ip,
+                            isp: d.org || 'Unknown',
+                            asn: d.asn || 'N/A',
+                            city: d.city || '',
+                            region: d.region || '',
+                            country: d.country_name || '',
+                            timezone: d.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone
+                        };
+                    }
+                }
+            } catch (e) {
+                console.warn('ipapi.co failed, trying ipwho.is');
+            }
+
+            if (!meta) {
+                try {
+                    const fallbackRes = await fetch('https://ipwho.is/');
+                    if (fallbackRes.ok) {
+                        const d = await fallbackRes.json();
+                        if (d.success) {
+                            meta = {
+                                ip: d.ip,
+                                isp: (d.connection && d.connection.isp) || 'Unknown',
+                                asn: (d.connection && d.connection.asn) ? `AS${d.connection.asn}` : 'N/A',
+                                city: d.city || '',
+                                region: d.region || '',
+                                country: d.country || '',
+                                timezone: (d.timezone && d.timezone.id) || Intl.DateTimeFormat().resolvedOptions().timeZone
+                            };
+                        }
+                    }
+                } catch (e) {
+                    console.warn('ipwho.is failed');
+                }
+            }
+
+            const primaryIp = ipv4 || (meta && meta.ip) || 'Lookup failed (check network)';
+            currentDetectedIpv4 = ipv4 || (primaryIp.includes('.') ? primaryIp : '');
+
+            mainIpEl.textContent = primaryIp;
+            ipv4El.textContent = ipv4 || (primaryIp.includes('.') ? primaryIp : 'Not detected');
+            ipv6El.textContent = ipv6;
+
+            if (primaryIp.includes(':')) {
+                versionBadge.textContent = 'IPv6 dual-stack';
+            } else {
+                versionBadge.textContent = 'IPv4';
+            }
+
+            if (meta) {
+                const locationStr = [meta.country, meta.region, meta.city].filter(Boolean).join(' · ') || 'No location data';
+                ispEl.textContent = meta.isp;
+                asnEl.textContent = `ASN: ${meta.asn}`;
+                locEl.textContent = locationStr;
+                tzEl.textContent = `Timezone: ${meta.timezone}`;
+                heroIspEl.textContent = `ISP: ${meta.isp}`;
+                heroLocEl.textContent = locationStr;
+            } else {
+                ispEl.textContent = 'Lookup limited';
+                asnEl.textContent = 'ASN: N/A';
+                locEl.textContent = 'Based on local time zone';
+                tzEl.textContent = `Timezone: ${Intl.DateTimeFormat().resolvedOptions().timeZone}`;
+                heroIspEl.textContent = 'ISP: Unavailable';
+                heroLocEl.textContent = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            }
+        }
+        function populateClientEnvironment() {
+            const ua = navigator.userAgent;
+            document.getElementById('detail-ua').textContent = ua;
+
+            let osName = 'Unknown OS';
+            if (ua.includes('Win')) osName = 'Windows';
+            else if (ua.includes('Mac')) osName = 'macOS';
+            else if (ua.includes('Android')) osName = 'Android';
+            else if (ua.includes('iPhone') || ua.includes('iPad')) osName = 'iOS / iPadOS';
+            else if (ua.includes('Linux')) osName = 'Linux';
+
+            let browserName = 'Browser';
+            if (ua.includes('Edg/')) browserName = 'Microsoft Edge';
+            else if (ua.includes('Chrome/')) browserName = 'Google Chrome';
+            else if (ua.includes('Firefox/')) browserName = 'Mozilla Firefox';
+            else if (ua.includes('Safari/') && !ua.includes('Chrome')) browserName = 'Apple Safari';
+
+            document.getElementById('detail-os').textContent = `${osName} (${browserName})`;
+            document.getElementById('detail-lang').textContent = `Language: ${navigator.language || 'en-US'}`;
+            updateViewportInfo();
+        }
+
+        function updateViewportInfo() {
+            document.getElementById('detail-screen').textContent = `${window.screen.width} × ${window.screen.height} px`;
+            document.getElementById('detail-viewport').textContent = `Viewport: ${window.innerWidth} × ${window.innerHeight} px (DPR ${window.devicePixelRatio || 1})`;
+        }
+
+        async function refreshAllIpData() {
+            const icon = document.getElementById('refresh-icon');
+            icon.classList.add('animate-spin');
+            await fetchPublicIpDetails();
+            setTimeout(() => {
+                icon.classList.remove('animate-spin');
+                showToast('Network and IP info refreshed.');
+            }, 400);
+        }
+        function initCidrDropdown() {
+            const select = document.getElementById('cidr-prefix-select');
+            for (let prefix = 32; prefix >= 8; prefix--) {
+                const maskInt = prefix === 0 ? 0 : (~0 << (32 - prefix)) >>> 0;
+                const maskStr = intToIp(maskInt);
+                const opt = document.createElement('option');
+                opt.value = prefix;
+                opt.textContent = `/${prefix} (${maskStr})`;
+                if (prefix === 24) opt.selected = true;
+                select.appendChild(opt);
+            }
+        }
+
+        function ipToInt(ip) {
+            const parts = ip.split('.');
+            if (parts.length !== 4) return null;
+            let num = 0;
+            for (let i = 0; i < 4; i++) {
+                if (!/^\d+$/.test(parts[i])) return null;
+                const octet = parseInt(parts[i], 10);
+                if (octet < 0 || octet > 255) return null;
+                num = (num << 8) | octet;
+            }
+            return num >>> 0;
+        }
+
+        function intToIp(int) {
+            return [
+                (int >>> 24) & 255,
+                (int >>> 16) & 255,
+                (int >>> 8) & 255,
+                int & 255
+            ].join('.');
+        }
+
+        function intToBinaryDots(int) {
+            return [
+                ((int >>> 24) & 255).toString(2).padStart(8, '0'),
+                ((int >>> 16) & 255).toString(2).padStart(8, '0'),
+                ((int >>> 8) & 255).toString(2).padStart(8, '0'),
+                (int & 255).toString(2).padStart(8, '0')
+            ].join('.');
+        }
+
+        function fillMyIpToCidr() {
+            if (currentDetectedIpv4) {
+                document.getElementById('cidr-ip-input').value = currentDetectedIpv4;
+                calculateCIDR();
+                showToast('Filled in your public IPv4 address.');
+            } else {
+                showToast('No public IPv4 address detected.', 'error');
+            }
+        }
+
+        function calculateCIDR() {
+            const rawInput = document.getElementById('cidr-ip-input').value.trim();
+            const selectEl = document.getElementById('cidr-prefix-select');
+            const errorEl = document.getElementById('cidr-error');
+
+            let ipPart = rawInput;
+            let prefix = parseInt(selectEl.value, 10);
+
+            if (rawInput.includes('/')) {
+                const split = rawInput.split('/');
+                ipPart = split[0].trim();
+                const parsedPrefix = parseInt(split[1], 10);
+                if (isNaN(parsedPrefix) || parsedPrefix < 0 || parsedPrefix > 32) {
+                    errorEl.textContent = 'Invalid CIDR prefix. Enter a value between /0 and /32.';
+                    errorEl.classList.remove('hidden');
+                    return;
+                }
+                prefix = parsedPrefix;
+                if (prefix >= 8 && prefix <= 32) {
+                    selectEl.value = prefix;
+                }
+            }
+
+            const ipInt = ipToInt(ipPart);
+            if (ipInt === null) {
+                errorEl.textContent = 'Invalid IPv4 address format. (e.g. 192.168.10.25)';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            errorEl.classList.add('hidden');
+
+            const maskInt = prefix === 0 ? 0 : (~0 << (32 - prefix)) >>> 0;
+            const wildcardInt = (~maskInt) >>> 0;
+            const networkInt = (ipInt & maskInt) >>> 0;
+            const broadcastInt = (networkInt | wildcardInt) >>> 0;
+
+            const totalHosts = Math.pow(2, 32 - prefix);
+            let usableHosts = 0;
+            let rangeText = '';
+
+            if (prefix === 32) {
+                usableHosts = 1;
+                rangeText = `${intToIp(networkInt)} (single host)`;
+            } else if (prefix === 31) {
+                usableHosts = 2;
+                rangeText = `${intToIp(networkInt)} ~ ${intToIp(broadcastInt)} (point-to-point link)`;
+            } else {
+                usableHosts = Math.max(0, totalHosts - 2);
+                rangeText = `${intToIp((networkInt + 1) >>> 0)} ~ ${intToIp((broadcastInt - 1) >>> 0)}`;
+            }
+            const firstOctet = (ipInt >>> 24) & 255;
+            const secondOctet = (ipInt >>> 16) & 255;
+            let ipClass = 'Class A';
+            if (firstOctet >= 128 && firstOctet <= 191) ipClass = 'Class B';
+            else if (firstOctet >= 192 && firstOctet <= 223) ipClass = 'Class C';
+            else if (firstOctet >= 224) ipClass = 'Class D/E (multicast/reserved)';
+
+            const isPrivate =
+                firstOctet === 10 ||
+                (firstOctet === 172 && secondOctet >= 16 && secondOctet <= 31) ||
+                (firstOctet === 192 && secondOctet === 168);
+
+            document.getElementById('res-cidr-notation').textContent = `${intToIp(networkInt)}/${prefix}`;
+            document.getElementById('res-network-addr').textContent = intToIp(networkInt);
+            document.getElementById('res-broadcast-addr').textContent = intToIp(broadcastInt);
+            document.getElementById('res-host-range').textContent = rangeText;
+            document.getElementById('res-host-count').innerHTML = `${usableHosts.toLocaleString()} <span class="text-xs text-slate-500 font-normal">(of ${totalHosts.toLocaleString()})</span>`;
+            document.getElementById('res-subnet-mask').textContent = intToIp(maskInt);
+            document.getElementById('res-wildcard-mask').textContent = intToIp(wildcardInt);
+            document.getElementById('res-ip-type').textContent = `${ipClass} (${isPrivate ? 'Private IP' : 'Public IP'})`;
+
+            document.getElementById('res-bin-ip').textContent = intToBinaryDots(ipInt);
+            document.getElementById('res-bin-mask').textContent = intToBinaryDots(maskInt);
+        }
+        function quickDnsTest(domain, type) {
+            document.getElementById('dns-domain-input').value = domain;
+            document.getElementById('dns-type-select').value = type;
+            queryDNS();
+        }
+
+        async function queryDNS() {
+            const domainInput = document.getElementById('dns-domain-input').value.trim();
+            const recordType = document.getElementById('dns-type-select').value;
+            const tbody = document.getElementById('dns-results-body');
+            const submitBtn = document.getElementById('dns-submit-btn');
+
+            if (!domainInput) {
+                showToast('Please enter a domain to look up.', 'error');
+                return;
+            }
+            const cleanDomain = domainInput.replace(/^https?:\/\//i, '').split('/')[0].split(':')[0];
+            document.getElementById('dns-domain-input').value = cleanDomain;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Looking up...';
+            tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-cyan-400 font-sans"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Fetching records from Cloudflare 1.1.1.1...</td></tr>`;
+
+            try {
+                const url = `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(cleanDomain)}&type=${encodeURIComponent(recordType)}`;
+                const response = await fetch(url, {
+                    headers: { 'Accept': 'application/dns-json' }
+                });
+
+                if (!response.ok) throw new Error('DNS API error');
+                const data = await response.json();
+
+                if (!data.Answer || data.Answer.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="4" class="py-8 text-center text-slate-400 font-sans">
+                                No <span class="font-mono text-white">${recordType}</span> records found for <span class="text-amber-400 font-semibold">${escapeHtml(cleanDomain)}</span>. (Status: ${data.Status})
+                            </td>
+                        </tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = data.Answer.map(ans => `
+                    <tr class="hover:bg-slate-900/70 transition">
+                        <td class="py-3.5 px-4 text-slate-300">${escapeHtml(ans.name)}</td>
+                        <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-xs">${recordType}</span></td>
+                        <td class="py-3.5 px-4 text-slate-400">${ans.TTL}s</td>
+                        <td class="py-3.5 px-4 text-emerald-300 break-all">${escapeHtml(ans.data)}</td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="py-8 text-center text-rose-400 font-sans">
+                            DNS lookup failed. Check the domain spelling or your connection.
+                        </td>
+                    </tr>`;
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Run DNS Lookup';
+            }
+        }
+        function parseTargetUrl() {
+            const rawUrl = document.getElementById('url-parser-input').value.trim();
+            const outputEl = document.getElementById('url-parser-output');
+
+            if (!rawUrl) {
+                showToast('Please enter a URL to analyze.', 'error');
+                return;
+            }
+
+            try {
+                const normalized = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
+                const parsed = new URL(normalized);
+                const isHttps = parsed.protocol === 'https:';
+                const params = Array.from(parsed.searchParams.entries());
+
+                const paramsHtml = params.length > 0
+                    ? params.map(([k, v]) => `
+                        <tr class="border-t border-slate-800">
+                            <td class="py-2.5 px-4 font-mono text-cyan-300">${escapeHtml(k)}</td>
+                            <td class="py-2.5 px-4 font-mono text-slate-200 break-all">${escapeHtml(v)}</td>
+                        </tr>
+                    `).join('')
+                    : `<tr><td colspan="2" class="py-4 px-4 text-center text-slate-500 text-xs">No query parameters (?key=value) found.</td></tr>`;
+
+                outputEl.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+                            <span class="text-xs text-slate-400">Protocol / security</span>
+                            <div class="mt-1 font-mono text-sm font-bold ${isHttps ? 'text-emerald-400' : 'text-amber-400'}">
+                                ${parsed.protocol.replace(':', '').toUpperCase()} (${isHttps ? 'TLS encrypted' : 'Unencrypted'})
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+                            <span class="text-xs text-slate-400">Hostname</span>
+                            <div class="mt-1 font-mono text-sm font-bold text-white break-all">${escapeHtml(parsed.hostname)}</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+                            <span class="text-xs text-slate-400">Port</span>
+                            <div class="mt-1 font-mono text-sm font-bold text-cyan-300">${parsed.port || (isHttps ? '443 (default)' : '80 (default)')}</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+                            <span class="text-xs text-slate-400">Pathname</span>
+                            <div class="mt-1 font-mono text-sm font-bold text-slate-200 break-all">${escapeHtml(parsed.pathname)}</div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+                        <div class="px-4 py-3 bg-slate-900/60 border-b border-slate-800 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-300">Query parameters (${params.length})</span>
+                            ${parsed.hash ? `<span class="font-mono text-xs text-emerald-400">Hash: ${escapeHtml(parsed.hash)}</span>` : ''}
+                        </div>
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead>
+                                <tr class="text-slate-500 text-xs">
+                                    <th class="py-2 px-4 font-medium w-1/3">Parameter Key</th>
+                                    <th class="py-2 px-4 font-medium">Decoded Value</th>
+                                </tr>
+                            </thead>
+                            <tbody>${paramsHtml}</tbody>
+                        </table>
+                    </div>
+                `;
+            } catch (e) {
+                outputEl.innerHTML = `<div class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm">Not a valid URL. Please check and try again.</div>`;
+            }
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+            populateClientEnvironment();
+            initCidrDropdown();
+            calculateCIDR();
+            parseTargetUrl();
+            fetchPublicIpDetails();
+            window.addEventListener('resize', updateViewportInfo);
+        });
+    </script>
+</body>
+</html>
