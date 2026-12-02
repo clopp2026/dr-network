@@ -92,7 +92,7 @@
 }
     </script>
     <!-- Tailwind CSS -->
-    <script>try{document.documentElement.classList.add(localStorage.getItem('zapip-theme')==='dark'?'dark':'light')}catch(e){document.documentElement.classList.add('light')}</script>
+    <script>try{if(localStorage.getItem('zapip-theme')==='dark')document.documentElement.classList.add('inv')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -191,7 +191,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px}footer a{text-d
 .hero .k svg{width:22px;height:26px;flex:none}
 .ipline{display:flex;align-items:center;gap:clamp(10px,2vw,22px)}.ipline h1{min-width:0}
 .rf{flex:none;width:clamp(40px,4.6vw,56px);height:clamp(40px,4.6vw,56px);border-radius:50%;border:3px solid #fff;background:none;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}.rf:hover{background:#fff;color:#111}.rf span{width:55%;height:55%}.rf svg{width:100%;height:100%}
-html.dark{filter:invert(1);background:#fff}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .chips span,.hb{height:36px;display:inline-flex;align-items:center;border-radius:999px;font-weight:800;font-size:14px;padding:0 14px;border:2px solid #fff}
 .hb{background:#fff;color:#111;font-family:inherit;cursor:pointer;flex:none}.hb:hover{background:#ddd}
@@ -200,10 +199,26 @@ html.dark{filter:invert(1);background:#fff}
 @media(max-width:860px){.dgrid{grid-template-columns:1fr 1fr}.guide{grid-template-columns:1fr}#url-parser-output .grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.hero{border-radius:24px}.dgrid{grid-template-columns:minmax(0,1fr)}.frow{grid-template-columns:1fr 1fr}.frow .f:first-child{grid-column:1/-1}.frow>.btn,.frow>div:last-child{grid-column:1/-1}.panel{box-shadow:5px 5px 0 #111;border-width:3px}.tab-btn{padding:8px 13px;font-size:14px}.lang{display:none}
 #dns-table thead{display:none}#dns-table tr{display:block;padding:8px 6px;border-bottom:2px solid #111}#dns-table td{display:block;border:0;padding:2px 6px!important}#dns-table td[data-label]::before{content:attr(data-label);display:inline-block;min-width:44px;color:#666;font-size:12px;font-weight:800}}
+
+html.inv{filter:invert(1);background:#fff}html{overflow-x:clip}body{overflow-x:clip}
+.zw{max-width:1200px;margin:0 auto;padding:0 clamp(14px,2.8vw,40px)}
+.zh{border-bottom:3px solid #111;background:#fff;position:sticky;top:0;z-index:30}
+.zh .zw{height:64px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.zh-logo{display:flex;align-items:center}.zh-logo svg{height:42px;width:auto;display:block}
+.zh-r{display:flex;align-items:center;gap:8px;margin-left:auto}
+.zh-lang{display:flex;height:40px;border:3px solid #111;border-radius:999px;overflow:hidden;background:#fff}
+.zh-lang a,.zh-lang span{display:grid;place-items:center;height:100%;padding:0 13px;font:900 13px 'Noto Sans KR',sans-serif;color:#111;text-decoration:none}
+.zh-lang .on{background:#111;color:#fff}
+.zh-ib{width:40px;height:40px;border:3px solid #111;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;cursor:pointer;padding:0;text-decoration:none}
+.zh-ib:hover{background:#111;color:#fff}
+.zad{border:3px dashed #111;border-radius:30px;min-height:110px;display:grid;place-items:center;font:800 13px 'Noto Sans KR',sans-serif;color:#555;margin:clamp(22px,3vw,40px) 0}
+.zf{margin-top:clamp(40px,6vw,80px);border-top:3px solid #111;padding:22px 0 40px;font:700 13px 'Noto Sans KR',sans-serif;color:#111;background:#fff}
+.zf .zw{display:flex;justify-content:space-between;gap:12px}.zf a{color:#111;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){.zh-lang a,.zh-lang span{padding:0 10px}.zh-logo svg{height:36px}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="https://zappying.com/" aria-label="ZAPPYING home"><svg viewBox="0 0 507 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ZAPPYING IP"><defs><filter id="ipeng"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.4 -1.6"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs><rect width="507" height="100" rx="18" fill="#111"/><rect width="507" height="100" rx="18" fill="#fff" filter="url(#ipeng)" opacity=".4"/><g transform="translate(22,20) scale(0.6)"><path d="M0 0H72V24L36 76H72V100H0V76L36 24H0Z" transform="translate(0,0)" fill="#fff" fill-rule="evenodd"/><path d="M22 0H52L76 100H52L48 84H28L24 100H0Z M32 64H44L38 34Z" transform="translate(79,0)" fill="#fff" fill-rule="evenodd"/><path d="M0 0H46C62 0 68 10 68 24V38C68 52 62 62 46 62H24V100H0Z M24 20H40C43 20 44 22 44 25V37C44 40 43 42 40 42H24Z" transform="translate(162,0)" fill="#fff" fill-rule="evenodd"/><path d="M0 0H46C62 0 68 10 68 24V38C68 52 62 62 46 62H24V100H0Z M24 20H40C43 20 44 22 44 25V37C44 40 43 42 40 42H24Z" transform="translate(237,0)" fill="#fff" fill-rule="evenodd"/><path d="M0 0H26L38 32L50 0H76L50 58V100H26V58Z" transform="translate(312,0)" fill="#fff" fill-rule="evenodd"/><path d="M0 0H24V100H0Z" transform="translate(395,0)" fill="#fff" fill-rule="evenodd"/><path d="M0 0H24L48 52V0H72V100H48L24 48V100H0Z" transform="translate(426,0)" fill="#fff" fill-rule="evenodd"/><path d="M0 0H70V24H24V76H46V66H36V46H70V100H0Z" transform="translate(505,0)" fill="#fff" fill-rule="evenodd"/></g><g transform="translate(385.0,24) rotate(-7 50.0 26)"><rect width="100" height="52" rx="10" fill="#fff"/><text x="50.0" y="38" font-family="'Noto Sans KR',sans-serif" font-weight="900" font-size="34" fill="#111" text-anchor="middle" letter-spacing="-1">IP</text></g></svg></a><div class="hr"><div class="lang"><a href="../" hreflang="ko">KO</a><span class="on">EN</span></div><a class="ib" href="https://zappying.com/" title="ZAPPYING home" aria-label="ZAPPYING home"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></a><button class="ib" onclick="toggleTheme()" title="Invert colors" aria-label="Invert colors"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button></div></div></header>
+<header class="zh"><div class="zw"><a class="zh-logo" href="https://zappying.com/en/" aria-label="ZAPPYING home"><svg viewBox="0 0 507 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ZAPPYING IP"><defs><filter id="ipeng"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.4 -1.6"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs><rect width="507" height="100" rx="18" fill="#111"/><rect width="507" height="100" rx="18" fill="#fff" filter="url(#ipeng)" opacity=".4"/><g transform="translate(22,20) scale(0.6)"><path d="M0 0H72V24L36 76H72V100H0V76L36 24H0Z" transform="translate(0,0)" fill="#fff" fill-rule="evenodd"/><path d="M22 0H52L76 100H52L48 84H28L24 100H0Z M32 64H44L38 34Z" transform="translate(79,0)" fill="#fff" fill-rule="evenodd"/><path d="M0 0H46C62 0 68 10 68 24V38C68 52 62 62 46 62H24V100H0Z M24 20H40C43 20 44 22 44 25V37C44 40 43 42 40 42H24Z" transform="translate(162,0)" fill="#fff" fill-rule="evenodd"/><path d="M0 0H46C62 0 68 10 68 24V38C68 52 62 62 46 62H24V100H0Z M24 20H40C43 20 44 22 44 25V37C44 40 43 42 40 42H24Z" transform="translate(237,0)" fill="#fff" fill-rule="evenodd"/><path d="M0 0H26L38 32L50 0H76L50 58V100H26V58Z" transform="translate(312,0)" fill="#fff" fill-rule="evenodd"/><path d="M0 0H24V100H0Z" transform="translate(395,0)" fill="#fff" fill-rule="evenodd"/><path d="M0 0H24L48 52V0H72V100H48L24 48V100H0Z" transform="translate(426,0)" fill="#fff" fill-rule="evenodd"/><path d="M0 0H70V24H24V76H46V66H36V46H70V100H0Z" transform="translate(505,0)" fill="#fff" fill-rule="evenodd"/></g><g transform="translate(385.0,24) rotate(-7 50.0 26)"><rect width="100" height="52" rx="10" fill="#fff"/><text x="50.0" y="38" font-family="'Noto Sans KR',sans-serif" font-weight="900" font-size="34" fill="#111" text-anchor="middle" letter-spacing="-1">IP</text></g></svg></a><div class="zh-r"><div class="zh-lang"><a href="../" hreflang="ko">KO</a><span class="on">EN</span></div><a class="zh-ib" href="https://zappying.com/en/" title="ZAPPYING home" aria-label="ZAPPYING home"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></a><button class="zh-ib" onclick="toggleTheme()" title="Invert colors" aria-label="Invert colors"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button></div></div></header>
 <div class="wrap">
 <section class="hero grain">
   <span class="k"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6C29 6 14 21 14 41C14 64 50 96 50 96S86 64 86 41C86 21 71 6 50 6Z" fill="#111"/>
@@ -237,12 +252,12 @@ html.dark{filter:invert(1);background:#fff}
 <div class="frow" style="grid-template-columns:minmax(0,1fr) auto"><div class="f"><label for="url-parser-input">URL to parse</label><input type="text" id="url-parser-input" value="https://api.example.com:8443/v2/users/profile?role=admin&amp;region=ap-northeast-2&amp;debug=true#security" placeholder="https://example.com/path?utm_source=naver" autocapitalize="off"></div><button class="btn sm" onclick="parseTargetUrl()">Parse</button></div>
 <div id="url-parser-output"></div></section>
 </div>
-<div class="ad">AD · Google AdSense</div>
+<div class="zad">AD · Google AdSense</div>
 <h2 class="sec-h" id="guide-heading">IP · Subnet · DNS guide</h2><div class="guide"><div><b>Public vs private IP</b><p>A public IP is assigned by your ISP and is unique across the whole internet.</p><p>A private IP is only used inside your local network; 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 are reserved for it.</p></div><div><b>CIDR notation (/24, /32)</b><p>The /number after an IP is the network prefix length. A /24 keeps 24 bits for the network and 8 bits for hosts, giving 256 addresses.</p></div><div><b>Key DNS records</b><p>A and AAAA point a domain to an IP, CNAME points it to another domain. MX sets mail servers, TXT holds SPF and verification, NS sets name servers.</p></div></div>
 <h2 class="sec-h" id="faq-heading">FAQ</h2><details><summary>How do I find my public IP address?</summary><p>Just open this page — your current public IP is shown at the top automatically. From a server terminal, run curl -s https://api.ipify.org to print it as plain text.</p></details><details><summary>Why is the IP from ipconfig different from the one shown here?</summary><p>ipconfig (or ifconfig) shows a private IP like 192.168.x.x that only exists inside your router&#x27;s network. The internet sees your router&#x27;s public IP from your ISP, which is what this page shows.</p></details><details><summary>Why does my IP location look wrong?</summary><p>IP geolocation is based on how your ISP registered its address blocks, not GPS. The country is usually right, but the city often points to the ISP&#x27;s nearest hub.</p></details><details><summary>How many IPs are in a /24 subnet?</summary><p>A /24 has 256 addresses; excluding the network and broadcast addresses leaves 254 usable hosts. Use the Subnet / CIDR tab to calculate any other prefix.</p></details><details><summary>Is anything I enter stored on a server?</summary><p>Subnet calculations and URL parsing run entirely in your browser and are never stored. IP and location data come from ipify and ipwho.is, and DNS lookups from Cloudflare (1.1.1.1), requested directly by your browser.</p></details>
-<div class="ad">AD · Google AdSense</div>
+<div class="zad">AD · Google AdSense</div>
 </main>
-<footer><div class="wrap"><span>© 2026 ZAPPYING</span><a href="https://zappying.com/privacy.html">Privacy Policy</a></div></footer>
+<footer class="zf"><div class="zw"><span>© 2026 ZAPPYING</span><a href="https://zappying.com/privacy.html">Privacy Policy</a></div></footer>
 <div id="toast-container"></div>
 <script>
         function escapeHtml(v) {
@@ -788,5 +803,6 @@ html.dark{filter:invert(1);background:#fff}
             window.addEventListener('resize', updateViewportInfo);
         });
     </script>
+<script>function toggleTheme(){var r=document.documentElement,d=!r.classList.contains('inv');r.classList.toggle('inv',d);try{localStorage.setItem('zapip-theme',d?'dark':'light')}catch(e){}}function applyThemeIcon(){}</script>
 </body>
 </html>
