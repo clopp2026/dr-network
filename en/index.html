@@ -153,7 +153,11 @@ input:focus,select:focus{box-shadow:4px 4px 0 #111}
 #dns-table th{background:#111;color:#fff;font-weight:800;text-decoration:none}
 #dns-table td[colspan]{text-align:center!important;padding:32px 16px!important;color:#666!important;font-weight:700!important;font-size:15px!important}
 #dns-table td[colspan] span{border:0!important;padding:0!important;font-size:inherit!important;color:#111}
-#dns-table td span{border:2px solid #111;border-radius:999px;padding:1px 9px;font-weight:900;font-size:12px}
+#dns-table th,#dns-table td{word-break:normal}
+#dns-table th:nth-child(-n+3),#dns-table td:nth-child(-n+3):not([colspan]){white-space:nowrap;width:1%}
+#dns-table td:nth-child(4){word-break:break-all;overflow-wrap:anywhere}
+#dns-table th{text-decoration:none!important}
+#dns-table td span{white-space:nowrap;display:inline-block;border:2px solid #111;border-radius:999px;padding:1px 9px;font-weight:900;font-size:12px}
 .mono,.font-mono,code,#detail-ua,.cli code{font-family:inherit!important}
 .dgrid b,.dgrid b *,.rtable td,#dns-table td,#url-parser-output .grid div div{font-family:'Noto Sans KR',Pretendard,sans-serif!important;font-weight:800!important;font-size:16px!important;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .dgrid b.text-amber-300,.dgrid b.text-sm{font-size:15px!important;color:inherit!important}
