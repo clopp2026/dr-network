@@ -224,7 +224,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px}footer a{text-d
 <section id="tab-cidr" class="tab-panel hidden">
 <div class="frow"><div class="f"><label for="cidr-ip-input">IP 주소</label><input type="text" id="cidr-ip-input" value="192.168.200.0" placeholder="예: 192.168.1.0 또는 10.0.0.0/16" inputmode="decimal"></div>
 <div class="f"><label for="cidr-prefix-select">프리픽스</label><select id="cidr-prefix-select"></select></div>
-<div style="display:flex;gap:6px"><button class="btn sm" onclick="calculateCIDR()">계산</button><button class="btn sm ghost" onclick="fillMyIpToCidr()">내 IP</button></div></div>
+<button class="btn sm" onclick="calculateCIDR()">계산</button></div>
 <p id="cidr-error" class="cidr-err hidden"></p><div id="cidr-results"><table class="rtable"><tr><th>CIDR 표기</th><td id="res-cidr-notation">-</td></tr><tr><th>네트워크 주소</th><td id="res-network-addr">-</td></tr><tr><th>브로드캐스트 주소</th><td id="res-broadcast-addr">-</td></tr><tr><th>사용 가능 범위</th><td id="res-host-range">-</td></tr><tr><th>사용 가능 호스트 수</th><td id="res-host-count">-</td></tr><tr><th>서브넷 마스크</th><td id="res-subnet-mask">-</td></tr><tr><th>와일드카드 마스크</th><td id="res-wildcard-mask">-</td></tr><tr><th>IP 종류</th><td id="res-ip-type">-</td></tr><tr><th>IP (2진수)</th><td id="res-bin-ip" class="mono">-</td></tr><tr><th>마스크 (2진수)</th><td id="res-bin-mask" class="mono">-</td></tr></table></div></section>
 <section id="tab-dns" class="tab-panel hidden">
 <form onsubmit="event.preventDefault(); queryDNS();" class="frow"><div class="f"><label for="dns-domain-input">도메인</label><input type="text" id="dns-domain-input" value="google.com" placeholder="예: naver.com" autocapitalize="off"></div>
